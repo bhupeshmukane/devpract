@@ -1,0 +1,58 @@
+
+---docker image creation
+# Navigate to project
+cd C:\DevOpsPractical\jenkinsdemo
+
+# Compile Java file
+javac HelloWorld.java
+
+# Build Docker image
+docker build -t my-java-app .
+
+# Verify image
+docker images
+
+---docker containerization
+# Run container
+docker run my-java-app
+
+# Run in background with name
+docker run -d --name java-container my-java-app
+
+# Check running containers
+docker ps
+
+# Check all containers
+docker ps -a
+
+# Stop container
+docker stop java-container
+
+# Remove container
+docker rm java-container
+
+-----docker push/pull
+# Login to Docker Hub
+docker login
+
+# Tag your image
+docker tag my-java-app bhupeshmukane/my-java-app
+
+# Push to Docker Hub
+docker push bhupeshmukane/my-java-app
+
+# Pull from Docker Hub
+docker pull bhupeshmukane/my-java-app
+
+# Run pulled image
+docker run bhupeshmukane/my-java-app
+
+----from any os
+# Ubuntu
+docker run -it --rm ubuntu cat /etc/os-release
+
+# Alpine Linux
+docker run -it --rm alpine cat /etc/os-release
+
+# CentOS
+docker run -it --rm centos cat /etc/os-release
